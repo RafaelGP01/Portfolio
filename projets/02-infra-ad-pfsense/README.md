@@ -30,7 +30,7 @@ VMware Workstation, réseau local `192.168.20.0/24`, domaine `martinscie.lan`.
 
 ![Schéma de l'infrastructure](docs/diagrams/Infra.png)
 
-> Les adresses de référence sont celles du tableau ci-dessus, qui correspondent au rapport. Le schéma est une version de travail.
+> Le rôle DHCP est présent sur ROUTEUR01 et sur DC01 avec la même plage. Sur les captures des postes, c'est DC01 qui délivre les adresses.
 
 ## Ce que j'ai réalisé
 

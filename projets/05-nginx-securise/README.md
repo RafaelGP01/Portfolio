@@ -28,9 +28,9 @@ Installer un serveur web Nginx sous Debian en limitant les accès : un système 
 
 1. **Installation de Debian 13** sans environnement graphique pour réduire la surface d'attaque.
 2. **Préparation du système** : mises à jour, paquets utiles et compte `rafael` ajouté au groupe sudo ([system_base.conf](security/system_base.conf)).
-3. **Adresse IP fixe** dans `/etc/network/interfaces`.
+3. **Adresse IP fixe** dans `/etc/network/interfaces`, avec la box `192.168.1.254` comme passerelle.
 4. **Accès SSH** avec un compte non root ([ssh.conf](security/ssh.conf)).
-5. **Pare-feu UFW** : tout le trafic entrant est refusé par défaut et le SSH est limité au réseau local ([ufw.conf](security/services/ufw.conf)).
+5. **Pare-feu UFW** : tout le trafic entrant est refusé par défaut et le SSH est limité au réseau local. Le port 80 doit être ouvert pour le site web ([ufw.conf](security/services/ufw.conf)).
 6. **Serveur web Nginx** installé et lancé automatiquement au démarrage ([nginx.conf](security/services/nginx.conf)).
 
 > Les fichiers du dossier `security` sont mes notes de commandes commentées, pas des fichiers de configuration à copier sur un serveur.
@@ -48,6 +48,8 @@ Installer un serveur web Nginx sous Debian en limitant les accès : un système 
 **Page d'accueil de Nginx affichée depuis le poste client**
 
 ![Page d'accueil Nginx](docs/screenshots/nginx-page-accueil.png)
+
+> Deux erreurs sont visibles sur les captures : la passerelle est en `192.168.1.0` (l'adresse du réseau) et il n'y a pas de règle UFW pour le port 80. La capture de Nginx a été prise avant le passage en adresse IP fixe. Les notes et le PDF donnent les bonnes valeurs, les captures sont à refaire.
 
 Procédure complète avec toutes les captures : [documentation (PDF)](docs/Documentation-Debian-UFW-Nginx.pdf)
 

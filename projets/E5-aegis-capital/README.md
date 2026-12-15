@@ -63,7 +63,8 @@ Concevoir un système d'information qui centralise l'activité, protège les don
 | Architecture, plan d'adressage et matrice des flux | Fait |
 | Configuration des équipements Cisco | Fait |
 | Schéma de la base de données | Fait |
-| Application des ACL entre VLAN dans la maquette | À faire |
+| Application des ACL entre VLAN dans la maquette | Fait |
+| Tests des ACL dans Packet Tracer | À faire |
 | Déploiement des services (AD, GLPI, sauvegarde) | À faire |
 | Tests de restauration et mise en production | À faire |
 
@@ -73,7 +74,7 @@ Concevoir un système d'information qui centralise l'activité, protège les don
 - Les configurations complètes sont dans [configuration-reseau](configuration-reseau/).
 - Le filtrage Internet et la publication du site web sont en place sur AEGIS-RT01.
 
-La mise en place est prévue en deux temps : valider d'abord la connectivité entre les VLAN, puis appliquer les ACL et refaire les tests. La recette complète sera ajoutée ici.
+Les ACL sont appliquées en entrée sur les VLAN 30 (postes) et 40 (DMZ). Il reste à tester les flux autorisés et les flux bloqués dans Packet Tracer. La recette complète sera ajoutée ici.
 
 > Les mots de passe ont été remplacés par des valeurs factices : `<MOT_DE_PASSE_...>` dans les fichiers texte, `CHANGE_ME_ENABLE`, `CHANGE_ME_ADMIN` et `CHANGE_ME_WIFI` dans la maquette. Les adresses `203.0.113.x` sont réservées à la documentation.
 

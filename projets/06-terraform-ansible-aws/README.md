@@ -40,6 +40,8 @@ Créer un serveur sur AWS à partir de code (Infrastructure as Code) au lieu de 
 | `make ansible-connection` | Génère l'inventaire Ansible |
 | `make play` | Lance le playbook |
 
+Les commandes se lancent depuis ce dossier. Avant la première utilisation, il faut initialiser Terraform avec `terraform -chdir=terraform init`.
+
 Les identifiants AWS se configurent avec `aws configure` et ne sont jamais dans le code. L'inventaire réel n'est pas publié car il contient l'adresse IP publique du serveur. Un modèle est fourni : [hosts.ini.example](ansible/hosts.ini.example).
 
 ## Tests et preuves

@@ -1,19 +1,19 @@
 #!/bin/bash
 
+set -euo pipefail
+
+INVENTORY="ansible/hosts.ini"
+
 retrieve_ip_from_terraform() {
-    local ip 
-    ip=$(terraform output "$1")
-    echo "$ip"
+    terraform -chdir=terraform output "$1" | jq -r "."
 }
 
+# l'ip est lue avant d'écrire, pour ne pas écraser l'inventaire si terraform échoue
 create_inventory() {
     local ip
-    
-    touch "ansible/hosts.ini"
-    echo "[app]" >> "ansible/hosts.ini"
     ip="$(retrieve_ip_from_terraform "$1")"
-    echo "$(echo "$ip" | jq -r ".") ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/terraform" >> "ansible/hosts.ini"
+    echo "[app]" > "$INVENTORY"
+    echo "$ip ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/terraform" >> "$INVENTORY"
 }
 
 create_inventory "$1"
-
