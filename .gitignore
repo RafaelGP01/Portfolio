@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+._*
+
+# Fichiers temporaires Office
+~$*
+
+# Secrets
+.env
+*.env
+!.env.example
+*.pem
+*.key
+
+# Terraform / Ansible
+.terraform/
+.terraform.lock*
+*.tfstate
+*.tfstate.*
+*.tfvars
+hosts.ini
+
+# Éditeurs
+.vscode/
+.idea/

@@ -1,0 +1,236 @@
+// =============================================================
+// Aegis Capital - Schéma de la base de données (Livrable 2)
+// À coller sur https://dbdiagram.io
+// =============================================================
+
+Project aegis_capital {
+  database_type: 'MySQL'
+  Note: 'Base de données du site Aegis Capital : catalogue des solutions, espace client sécurisé, placements, prise de rendez-vous et actualités.'
+}
+
+// ---------- 1. Personnes et accès ----------
+
+Table conseiller {
+  id_conseiller int [pk, increment]
+  nom varchar(100) [not null]
+  prenom varchar(100) [not null]
+  email_pro varchar(255) [not null, unique]
+  telephone varchar(20) [not null]
+  agence varchar(100) [not null]
+}
+
+Table client {
+  id_client int [pk, increment]
+  id_conseiller int [not null, note: 'Conseiller attitré']
+  civilite varchar(10) [not null]
+  nom varchar(100) [not null]
+  prenom varchar(100) [not null]
+  email varchar(255) [not null, unique]
+  telephone varchar(20) [not null]
+  date_naissance date [not null]
+  adresse varchar(255) [null]
+  profil_investisseur varchar(20) [not null, note: 'prudent / équilibré / dynamique (MiFID II)']
+  date_evaluation_profil date [not null]
+  date_creation datetime [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table compte_acces {
+  id_compte int [pk, increment]
+  id_client int [not null, unique, note: 'Un compte par client']
+  identifiant_connexion varchar(20) [not null, unique, note: 'ex. AC-0012345']
+  mot_de_passe_hash varchar(255) [not null, note: 'bcrypt / Argon2, jamais en clair']
+  code_2fa_hash varchar(255) [null]
+  code_2fa_expiration datetime [null, note: 'Code valable 5 minutes']
+  nb_echecs int [not null, default: 0, note: 'Verrouillage après 3 échecs']
+  verrouille_jusqua datetime [null]
+  actif boolean [not null, default: true]
+  derniere_connexion datetime [null]
+}
+
+Table journal_connexion {
+  id_journal int [pk, increment]
+  id_compte int [not null]
+  date_heure datetime [not null]
+  adresse_ip varchar(45) [not null, note: 'IPv4 ou IPv6']
+  resultat varchar(30) [not null, note: 'succes / mauvais_mdp / code_2fa_faux / verrouille']
+}
+
+// ---------- 2. Offre d'investissement ----------
+
+Table classe_actifs {
+  id_classe int [pk, increment]
+  libelle varchar(50) [not null, unique, note: 'Actions, Immobilier, Obligations, Fonds monétaires']
+  description text [not null]
+  horizon_conseille varchar(50) [not null]
+}
+
+Table solution {
+  id_solution int [pk, increment]
+  id_classe int [not null]
+  nom varchar(150) [not null]
+  code_isin varchar(20) [not null, unique, note: 'ISIN ou visa AMF']
+  description_courte varchar(255) [not null]
+  strategie text [not null]
+  niveau_risque_sri tinyint [not null, note: 'De 1 à 7']
+  horizon_annees decimal(4,1) [not null]
+  frais_courants decimal(5,2) [null, note: 'En %, absent pour une SCPI']
+  frais_entree_max decimal(5,2) [not null, note: 'En %']
+  investissement_min decimal(12,2) [not null, note: 'En €']
+  indice_reference varchar(100) [null]
+  active boolean [not null, default: true]
+}
+
+Table valeur_liquidative {
+  id_vl int [pk, increment]
+  id_solution int [not null]
+  date_valeur date [not null]
+  valeur decimal(12,4) [not null]
+  indexes {
+    (id_solution, date_valeur) [unique]
+  }
+}
+
+Table composition {
+  id_composition int [pk, increment]
+  id_solution int [not null]
+  categorie varchar(100) [not null, note: 'Secteur ou zone géographique']
+  pourcentage decimal(5,2) [not null]
+  date_maj date [not null]
+}
+
+Table document_reglementaire {
+  id_document int [pk, increment]
+  id_solution int [not null]
+  type_document varchar(30) [not null, note: 'DIC PRIIPs / prospectus / rapport annuel / reporting']
+  titre varchar(150) [not null]
+  chemin_fichier varchar(255) [not null]
+  date_publication date [not null]
+}
+
+// ---------- 3. Patrimoine du client ----------
+
+Table placement {
+  id_placement int [pk, increment]
+  id_client int [not null]
+  id_solution int [not null]
+  nb_parts decimal(14,4) [not null]
+  date_ouverture date [not null]
+}
+
+Table operation {
+  id_operation int [pk, increment]
+  id_placement int [not null]
+  type_operation varchar(20) [not null, note: 'versement / rachat / arbitrage / dividende']
+  montant decimal(12,2) [not null]
+  nb_parts decimal(14,4) [not null]
+  date_operation datetime [not null]
+  statut varchar(20) [not null, note: 'en_attente / validee / refusee']
+}
+
+// ---------- 4. Rendez-vous ----------
+
+Table creneau {
+  id_creneau int [pk, increment]
+  id_conseiller int [not null]
+  date_heure_debut datetime [not null]
+  duree_minutes smallint [not null, default: 45]
+  disponible boolean [not null, default: true]
+  indexes {
+    (id_conseiller, date_heure_debut) [unique]
+  }
+}
+
+Table rendez_vous {
+  id_rdv int [pk, increment]
+  id_client int [null, note: 'Renseigné si la personne est déjà cliente']
+  id_conseiller int [not null]
+  civilite varchar(10) [not null]
+  nom varchar(100) [not null]
+  prenom varchar(100) [not null]
+  email varchar(255) [not null]
+  telephone varchar(20) [not null]
+  date_heure datetime [not null]
+  mode varchar(20) [not null, note: 'agence / visio / telephone']
+  objectif varchar(100) [not null]
+  tranche_montant varchar(50) [not null]
+  message text [null]
+  consentement_rgpd boolean [not null]
+  date_consentement datetime [not null]
+  statut varchar(20) [not null, default: 'demande', note: 'demande / confirme / annule / realise']
+  date_creation datetime [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table rdv_classe_interet {
+  id_rdv int [not null]
+  id_classe int [not null]
+  indexes {
+    (id_rdv, id_classe) [pk]
+  }
+  Note: 'Table de liaison : un rendez-vous peut concerner plusieurs classes d actifs'
+}
+
+// ---------- 5. Contenus ----------
+
+Table article {
+  id_article int [pk, increment]
+  titre varchar(200) [not null]
+  categorie varchar(50) [not null, note: 'Marchés / Immobilier / Épargne']
+  date_publication date [not null]
+  temps_lecture_min tinyint [not null]
+  contenu text [not null]
+  image varchar(255) [null]
+  publie boolean [not null, default: false]
+}
+
+// ---------- Relations ----------
+
+Ref: client.id_conseiller > conseiller.id_conseiller
+Ref: compte_acces.id_client - client.id_client
+Ref: journal_connexion.id_compte > compte_acces.id_compte
+
+Ref: solution.id_classe > classe_actifs.id_classe
+Ref: valeur_liquidative.id_solution > solution.id_solution
+Ref: composition.id_solution > solution.id_solution
+Ref: document_reglementaire.id_solution > solution.id_solution
+
+Ref: placement.id_client > client.id_client
+Ref: placement.id_solution > solution.id_solution
+Ref: operation.id_placement > placement.id_placement
+
+Ref: creneau.id_conseiller > conseiller.id_conseiller
+Ref: rendez_vous.id_client > client.id_client
+Ref: rendez_vous.id_conseiller > conseiller.id_conseiller
+Ref: rdv_classe_interet.id_rdv > rendez_vous.id_rdv
+Ref: rdv_classe_interet.id_classe > classe_actifs.id_classe
+
+// ---------- Groupes (couleurs dans le diagramme) ----------
+
+TableGroup personnes_et_acces [color: #0F1B2D] {
+  conseiller
+  client
+  compte_acces
+  journal_connexion
+}
+
+TableGroup offre [color: #4F88CF] {
+  classe_actifs
+  solution
+  valeur_liquidative
+  composition
+  document_reglementaire
+}
+
+TableGroup patrimoine [color: #7A6DBF] {
+  placement
+  operation
+}
+
+TableGroup rendez_vous_groupe [color: #9D8683] {
+  creneau
+  rendez_vous
+  rdv_classe_interet
+}
+
+TableGroup contenus [color: #92AED5] {
+  article
+}
