@@ -37,21 +37,17 @@ Installer un serveur web Nginx sous Debian en limitant les accès : un système 
 
 ## Tests et preuves
 
-**Règles du pare-feu : entrée refusée par défaut, SSH autorisé depuis le réseau local seulement**
-
-![Règles UFW](docs/screenshots/ufw-regles.png)
-
 **Depuis un autre réseau (partage de connexion 5G), la connexion SSH n'aboutit pas**
 
 ![SSH hors du réseau local](docs/screenshots/ssh-refuse-hors-lan.png)
 
-**Page d'accueil de Nginx affichée depuis le poste client**
+**Page d'accueil de Nginx affichée depuis le poste client, avant le passage en adresse IP fixe**
 
 ![Page d'accueil Nginx](docs/screenshots/nginx-page-accueil.png)
 
-> Deux erreurs sont visibles sur les captures : la passerelle est en `192.168.1.0` (l'adresse du réseau) et il n'y a pas de règle UFW pour le port 80. La capture de Nginx a été prise avant le passage en adresse IP fixe. Les notes et le PDF donnent les bonnes valeurs, les captures sont à refaire.
+> À la relecture, j'ai corrigé la passerelle (`192.168.1.254`) et ajouté la règle UFW du port 80 qui manquait. La machine virtuelle n'existe plus, ces deux points n'ont donc pas été retestés.
 
-Procédure complète avec toutes les captures : [documentation (PDF)](docs/Documentation-Debian-UFW-Nginx.pdf)
+Procédure complète avec les captures : [documentation (PDF)](docs/Documentation-Debian-UFW-Nginx.pdf)
 
 ## Compétences mobilisées
 
