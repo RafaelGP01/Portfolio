@@ -6,11 +6,15 @@ Je suis **Rafael GAVERIAUX PEREIRA**, étudiant en BTS SIO option SISR (Solution
 - **2e année (2026-2027)** : EFREI
 - **Alternance** : France Valley
 
-Ce dépôt regroupe les projets réalisés pendant ma formation. Chaque dossier contient un README, les configurations et les preuves du projet (captures, rapports, schémas).
+Ce dépôt regroupe les projets réalisés pendant ma formation. Chaque dossier contient un README, les configurations et les preuves du projet (captures, rapports, schémas, documentation).
 
-## Mes projets
+Le [tableau de synthèse E4](#tableau-de-synthèse) ci-dessous reprend, pour chaque réalisation, la période et les compétences mobilisées.
 
-| N° | Projet | École et période | Seul ou en groupe | Compétences « Support et mise à disposition de services informatiques » | Dossier |
+## Tableau de synthèse
+
+### Réalisations en cours de formation
+
+| N° | Projet | École et période | Seul ou en groupe | Compétences | Dossier |
 |---|---|---|---|---|---|
 | 1 | Architecture réseau Cisco | MyDigitalSchool, novembre 2025 | Seul | Gérer le patrimoine informatique<br>Mettre à disposition des utilisateurs un service informatique | [Ouvrir](projets/01-cisco-architecture-reseau/) |
 | 2 | Infrastructure Active Directory et pfSense (MARTINS CIE) | MyDigitalSchool, septembre à décembre 2025 | Seul | Gérer le patrimoine informatique<br>Travailler en mode projet<br>Mettre à disposition des utilisateurs un service informatique | [Ouvrir](projets/02-infra-ad-pfsense/) |
