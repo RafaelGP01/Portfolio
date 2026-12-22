@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1010" viewBox="0 0 1500 1010" font-family="Helvetica, Arial, sans-serif">
+<rect width="1500" height="1010" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7689"/></marker></defs>
+<text x="40" y="42" font-size="24" font-weight="bold" fill="#1f3864" text-anchor="start" >Infrastructure réseau de la Maison des Ligues (M2L)</text>
+<text x="40" y="68" font-size="14" font-weight="normal" fill="#5b6678" text-anchor="start" >Projet de groupe EFREI · domaine M2L.local · plan d’adressage du 29/09/2026 · réseau général 172.16.0.0/16</text>
+<rect x="670" y="92" width="160" height="40" rx="20" fill="#ffffff" stroke="#6b7689" stroke-width="1.6"/>
+<text x="750" y="117" font-size="15" font-weight="bold" fill="#1a2433" text-anchor="middle" >Internet</text>
+<rect x="1060" y="86" width="400" height="74" rx="8" fill="#e8eef8" stroke="#1f3864" stroke-width="2"/>
+<text x="1072" y="108" font-size="14" font-weight="bold" fill="#1f3864" text-anchor="start" >VPN WireGuard (accès distant)</text>
+<text x="1072" y="127" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >tun_wg0 10.10.40.1/28 · UDP 51820</text>
+<text x="1072" y="144" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >hors plan d’adressage, ne chevauche aucun réseau</text>
+<line x1="1060" y1="123" x2="925" y2="200" stroke="#6b7689" stroke-width="1.6" stroke-dasharray="5 4" />
+<line x1="750" y1="132" x2="750" y2="176" stroke="#6b7689" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="40" y="168" width="470" height="128" rx="12" fill="none" stroke="#b8c0cc" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="54" y="190" font-size="13.5" font-weight="bold" fill="#1f3864" text-anchor="start" >DMZ publique · 192.168.0.0/29 · passerelle .6</text>
+<rect x="58" y="200" width="434" height="82" rx="8" fill="#e8eef8" stroke="#1f3864" stroke-width="2"/>
+<text x="70" y="222" font-size="14" font-weight="bold" fill="#1f3864" text-anchor="start" >M2L-FTP · 192.168.0.2</text>
+<text x="70" y="241" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >vsftpd 3.0.5 · accessible depuis Internet</text>
+<text x="70" y="258" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >NAT : port 21 et plage passive 50000-50100</text>
+<rect x="575" y="178" width="350" height="110" rx="8" fill="#e8eef8" stroke="#1f3864" stroke-width="2"/>
+<text x="587" y="200" font-size="14" font-weight="bold" fill="#1f3864" text-anchor="start" >M2L-PFSENSE (pfSense 2.7.2)</text>
+<text x="587" y="219" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >pare-feu, NAT, routage, IDS Snort</text>
+<text x="587" y="236" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >WAN en DHCP · LAN 10.10.20.1/29</text>
+<text x="587" y="253" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >DMZ publique .0.6 · DMZ privée .1.6</text>
+<rect x="990" y="176" width="470" height="128" rx="12" fill="none" stroke="#b8c0cc" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="1004" y="198" font-size="13.5" font-weight="bold" fill="#1f3864" text-anchor="start" >DMZ privée · 192.168.1.0/29 · passerelle .6</text>
+<rect x="1008" y="208" width="200" height="82" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="1020" y="230" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >M2L-TFTP</text>
+<text x="1020" y="249" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >192.168.1.1</text>
+<text x="1020" y="266" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >réalisé par le groupe</text>
+<rect x="1222" y="208" width="222" height="82" rx="8" fill="#e8eef8" stroke="#1f3864" stroke-width="2"/>
+<text x="1234" y="230" font-size="14" font-weight="bold" fill="#1f3864" text-anchor="start" >M2L-SGBD</text>
+<text x="1234" y="249" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >192.168.1.2 · MariaDB</text>
+<text x="1234" y="266" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >accès réservé au réseau interne</text>
+<line x1="510" y1="232" x2="575" y2="232" stroke="#6b7689" stroke-width="1.6"  />
+<line x1="925" y1="240" x2="990" y2="240" stroke="#6b7689" stroke-width="1.6"  />
+<line x1="750" y1="288" x2="750" y2="356" stroke="#6b7689" stroke-width="1.6"  />
+<text x="762" y="328" font-size="12" font-weight="normal" fill="#5b6678" text-anchor="start" >Interconnexion 10.10.20.0/29 (pfSense .1 · routeur LIGUES .2)</text>
+<rect x="575" y="356" width="350" height="74" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="587" y="378" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >Routeurs RTLIGUES ×2</text>
+<text x="587" y="397" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >HSRP · sous-interfaces 802.1Q</text>
+<text x="587" y="414" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >relais DHCP vers M2L-AD1 et M2L-AD2</text>
+<rect x="120" y="356" width="330" height="74" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="132" y="378" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >Routeurs RTM2L ×2</text>
+<text x="132" y="397" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >HSRP · sous-interfaces 802.1Q</text>
+<text x="132" y="414" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >SSH pour l’administration</text>
+<rect x="1080" y="356" width="330" height="74" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="1092" y="378" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >Interconnexion Wi-Fi</text>
+<text x="1092" y="397" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >10.10.30.0/29</text>
+<text x="1092" y="414" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >route statique sur le pfSense via .2</text>
+<line x1="450" y1="393" x2="575" y2="393" stroke="#6b7689" stroke-width="1.6"  />
+<text x="470" y="385" font-size="12" font-weight="normal" fill="#5b6678" text-anchor="start" >M2L ↔ LIGUES</text>
+<line x1="925" y1="393" x2="1080" y2="393" stroke="#6b7689" stroke-width="1.6"  />
+<rect x="40" y="470" width="520" height="470" rx="12" fill="none" stroke="#b8c0cc" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="54" y="492" font-size="13.5" font-weight="bold" fill="#1f3864" text-anchor="start" >Zone M2L</text>
+<rect x="58" y="502" width="484" height="200" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="70" y="524" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >VLAN 2 INFORMATIQUE · 172.16.2.224/27</text>
+<text x="70" y="543" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >M2L-AD1 .242 · M2L-AD2 .243 : AD, DNS, DHCP (basculement 50/50)</text>
+<text x="70" y="560" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >M2L-ASTERISK .244 : téléphonie IP</text>
+<text x="70" y="577" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >M2L-GLPI .247 : gestion de parc OCS-GLPI</text>
+<text x="70" y="594" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >M2L-ZABBIX .248 : supervision</text>
+<text x="70" y="611" font-size="12.5" font-weight="bold" fill="#1f3864" text-anchor="start" >M2L-NEXTCLOUD .249 : plateforme collaborative</text>
+<text x="70" y="628" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >M2L-WEB1 .250 · M2L-WEB2 .251 : sites web</text>
+<text x="70" y="645" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >M2L-GRAFANA .252 : tableaux de bord</text>
+<text x="70" y="662" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >passerelle 172.16.2.254 · pas de DHCP</text>
+<rect x="58" y="718" width="234" height="80" rx="8" fill="#e8eef8" stroke="#1f3864" stroke-width="2"/>
+<text x="70" y="740" font-size="14" font-weight="bold" fill="#1f3864" text-anchor="start" >VLAN 5 VOIP</text>
+<text x="70" y="759" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >172.16.5.0/24</text>
+<text x="70" y="776" font-size="12.5" font-weight="bold" fill="#1f3864" text-anchor="start" >étendue DHCP .1 à .60</text>
+<rect x="306" y="718" width="236" height="80" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="318" y="740" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >VLAN 99 GESTION</text>
+<text x="318" y="759" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >172.16.99.16/28</text>
+<text x="318" y="776" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >accès aux équipements</text>
+<text x="58" y="826" font-size="12" font-weight="normal" fill="#5b6678" text-anchor="start" >Les étendues DHCP sont portées par les deux AD.</text>
+<text x="58" y="844" font-size="12" font-weight="normal" fill="#1f3864" text-anchor="start" >Le texte en bleu correspond à ma partie.</text>
+<line x1="285" y1="430" x2="285" y2="470" stroke="#6b7689" stroke-width="1.6"  />
+<rect x="600" y="470" width="420" height="470" rx="12" fill="none" stroke="#b8c0cc" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="614" y="492" font-size="13.5" font-weight="bold" fill="#1f3864" text-anchor="start" >Zone Ligues</text>
+<rect x="700" y="502" width="220" height="60" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="712" y="524" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >SWLIGUES1</text>
+<text x="712" y="543" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >commutateur de distribution</text>
+<rect x="618" y="600" width="180" height="60" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="630" y="622" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >SWLIGUES2</text>
+<text x="630" y="641" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >accès</text>
+<rect x="822" y="600" width="180" height="60" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="834" y="622" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >SWLIGUES3</text>
+<text x="834" y="641" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >accès</text>
+<line x1="760" y1="562" x2="708" y2="600" stroke="#6b7689" stroke-width="1.6"  />
+<line x1="860" y1="562" x2="912" y2="600" stroke="#6b7689" stroke-width="1.6"  />
+<line x1="798" y1="630" x2="822" y2="630" stroke="#6b7689" stroke-width="1.6"  />
+<text x="618" y="680" font-size="12" font-weight="normal" fill="#5b6678" text-anchor="start" >spanning-tree sur la boucle des 3 commutateurs</text>
+<rect x="618" y="696" width="384" height="40" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="630" y="718" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >VLAN 10 KARATE · 172.16.10.0/24</text>
+<rect x="618" y="744" width="384" height="40" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="630" y="766" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >VLAN 11 ATHLE · 172.16.11.0/24</text>
+<rect x="618" y="792" width="384" height="40" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="630" y="814" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >VLAN 12 YOGA · 172.16.12.0/24</text>
+<text x="618" y="858" font-size="12" font-weight="normal" fill="#5b6678" text-anchor="start" >Filtrage : 10 ↔ 11 ↔ 12, mais pas de 10 ↔ 12</text>
+<text x="618" y="876" font-size="12" font-weight="normal" fill="#5b6678" text-anchor="start" >DHCP .1 à .60 · fixes .240 à .254 · jusqu’à 32 ligues</text>
+<line x1="750" y1="430" x2="810" y2="502" stroke="#6b7689" stroke-width="1.6"  />
+<rect x="1060" y="470" width="400" height="190" rx="12" fill="none" stroke="#b8c0cc" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="1074" y="492" font-size="13.5" font-weight="bold" fill="#1f3864" text-anchor="start" >Zone Wi-Fi</text>
+<rect x="1078" y="502" width="364" height="60" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="1090" y="524" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >VLAN 13 INVITE</text>
+<text x="1090" y="543" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >172.16.13.0/24 · WPA2</text>
+<rect x="1078" y="576" width="364" height="60" rx="8" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="1090" y="598" font-size="14" font-weight="bold" fill="#1a2433" text-anchor="start" >VLAN 14 PERMANENT</text>
+<text x="1090" y="617" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >172.16.14.0/24 · WPA2</text>
+<line x1="1245" y1="430" x2="1245" y2="470" stroke="#6b7689" stroke-width="1.6"  />
+<rect x="1060" y="690" width="400" height="250" rx="12" fill="#fbfbfc" stroke="#d5dae2"/>
+<text x="1078" y="716" font-size="14" font-weight="bold" fill="#1f3864" text-anchor="start" >Légende</text>
+<rect x="1078" y="732" width="34" height="20" rx="4" fill="#e8eef8" stroke="#1f3864" stroke-width="2"/>
+<text x="1124" y="747" font-size="13" font-weight="normal" fill="#1a2433" text-anchor="start" >ma partie</text>
+<rect x="1078" y="764" width="34" height="20" rx="4" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.3"/>
+<text x="1124" y="779" font-size="13" font-weight="normal" fill="#1a2433" text-anchor="start" >réalisé par le reste du groupe</text>
+<line x1="1078" y1="806" x2="1112" y2="806" stroke="#6b7689" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="1124" y="810" font-size="13" font-weight="normal" fill="#1a2433" text-anchor="start" >tunnel VPN</text>
+<text x="1078" y="842" font-size="12.5" font-weight="bold" fill="#1a2433" text-anchor="start" >Hébergement : Proxmox VE (hôte m2l-efrei)</text>
+<text x="1078" y="862" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >un bridge par zone reliée au pfSense :</text>
+<text x="1078" y="880" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >vmbr2 WAN · vmbr0 LAN · vmbr4 DMZ publique</text>
+<text x="1078" y="898" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >vmbr3 DMZ privée · VM Debian 13</text>
+<text x="1078" y="920" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >Tout trafic entre zones passe par le pfSense.</text>
+<text x="40" y="985" font-size="12.5" font-weight="normal" fill="#5b6678" text-anchor="start" >Règles du cahier des charges : Internet n’atteint que la DMZ (site vitrine, FTP), ICMP depuis Internet interdit, les réseaux M2L et ligues accèdent à Internet et aux DMZ.</text>
+</svg>
